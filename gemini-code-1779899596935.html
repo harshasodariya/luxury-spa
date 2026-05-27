@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sereneza Spa — Luxury Wellness Lounge, Bengaluru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #C9A55A;
+      --gold-light: #E8C97A;
+      --gold-dark: #9B7A38;
+      --gold-glow: rgba(201, 165, 90, 0.18);
+      --deep-charcoal: #141210;
+      --dark-surface: #1C1915;
+      --card-surface: #242019;
+      --warm-cream: #F0E6CC;
+      --warm-ivory: #EDE3CC;
+      --muted-text: #9A8870;
+      --border-gold: rgba(201, 165, 90, 0.22);
+      --border-gold-hover: rgba(201, 165, 90, 0.75);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--deep-charcoal);
+      color: var(--warm-cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Custom Cursor - Automatically disabled on devices without standard pointers */
+    @media (pointer: fine) {
+      body {
+        cursor: none;
+      }
+
+      .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+      }
+
+      .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(201, 165, 90, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.15s ease;
+      }
+    }
+
+    @media (pointer: coarse) {
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 16px 60px;
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-logo {
+      text-decoration: none;
+      z-index: 1001;
+    }
+
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      display: block;
+      line-height: 1;
+    }
+
+    .nav-logo-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      color: var(--muted-text);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 1001;
+    }
+
+    .nav-cta {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      padding: 10px 24px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--deep-charcoal);
+    }
+
+    /* HERO */
+    #hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1600');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.08);
+      }
+
+      to {
+        transform: scale(1.0);
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(14, 12, 10, 0.4) 0%,
+          rgba(14, 12, 10, 0.65) 50%,
+          rgba(14, 12, 10, 0.92) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-label::before,
+    .hero-label::after {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6vw, 76px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.15;
+      color: var(--warm-cream);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--muted-text);
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.9s forwards;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1.2s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--deep-charcoal);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 16px 44px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      padding: 16px 44px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--deep-charcoal);
+      transform: translateY(-2px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.6s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scaleY(0.5);
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* REVEAL ON SCROLL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 110px 60px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--warm-cream);
+      line-height: 1.2;
+    }
+
+    .gold-rule {
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 24px 0;
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--dark-surface);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-left {
+      position: relative;
+    }
+
+    .about-quote-deco {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 160px;
+      font-weight: 600;
+      color: var(--gold);
+      opacity: 0.07;
+      line-height: 1;
+      position: absolute;
+      top: -50px;
+      left: -20px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--warm-cream);
+      position: relative;
+      z-index: 1;
+      padding-top: 20px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border-gold);
+      align-self: stretch;
+    }
+
+    .about-body {
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--muted-text);
+      margin-bottom: 28px;
+    }
+
+    /* SERVICES */
+    #services {
+      background: var(--deep-charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(ellipse at 70% 50%, rgba(201, 165, 90, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-gold);
+      padding: 36px 32px;
+      position: relative;
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px var(--gold-glow);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 20px;
+      color: var(--gold);
+      transition: all 0.4s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(201, 165, 90, 0.1);
+      border-color: var(--gold);
+    }
+
+    .service-duration {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--warm-cream);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted-text);
+      margin-bottom: 24px;
+    }
+
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--gold);
+      border-top: 1px solid var(--border-gold);
+      padding-top: 18px;
+    }
+
+    /* FACILITIES BENTO GRID */
+    #facilities {
+      background: var(--dark-surface);
+    }
+
+    .facilities-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .bento-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .bento-item:nth-child(5) {
+      grid-column: 2 / 4;
+    }
+
+    .bento-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .bento-item:hover .bento-img {
+      transform: scale(1.07);
+    }
+
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 12, 10, 0.9) 0%, rgba(14, 12, 10, 0.3) 50%, transparent 100%);
+      opacity: 0.6;
+      transition: opacity 0.4s;
+    }
+
+    .bento-item:hover .bento-overlay {
+      opacity: 0.85;
+    }
+
+    .bento-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+
+    .bento-item:hover .bento-label {
+      transform: translateY(0);
+    }
+
+    .bento-cat {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bento-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--warm-cream);
+      line-height: 1.3;
+    }
+
+    .bento-border {
+      display: block;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 10px;
+      transition: width 0.5s ease 0.1s;
+    }
+
+    .bento-item:hover .bento-border {
+      width: 50px;
+    }
+
+    /* EXPERIENCE WITH BACKGROUND IMAGE */
+    #experience {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 120px 60px;
+    }
+
+    .exp-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1400');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .exp-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 12, 10, 0.85);
+    }
+
+    .exp-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .exp-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      display: block;
+      margin-bottom: 28px;
+    }
+
+    .exp-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 62px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-cream);
+      line-height: 1.25;
+      margin-bottom: 60px;
+    }
+
+    .exp-pillars {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .exp-pillar {
+      padding: 0 44px;
+      border-right: 1px solid var(--border-gold);
+      text-align: center;
+    }
+
+    .exp-pillar:last-child {
+      border-right: none;
+    }
+
+    .exp-pillar-icon {
+      font-size: 22px;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .exp-pillar-name {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-cream);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .exp-pillar-sub {
+      font-size: 12px;
+      color: var(--muted-text);
+    }
+
+    /* TESTIMONIALS */
+    #testimonials {
+      background: var(--dark-surface);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+
+    .testi-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-gold);
+      padding: 40px 36px;
+      position: relative;
+      transition: all 0.4s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(201, 165, 90, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .testi-deco-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 90px;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 0.8;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-ivory);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .testi-author {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .testi-author span {
+      color: var(--gold);
+    }
+
+    /* GALLERY STRIP */
+    .gallery-strip {
+      display: flex;
+      gap: 0;
+      max-width: 100%;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .gallery-strip-img {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      border-right: 2px solid var(--deep-charcoal);
+    }
+
+    .gallery-strip-img:last-child {
+      border-right: none;
+    }
+
+    .gallery-strip-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: saturate(0.7) brightness(0.8);
+    }
+
+    .gallery-strip-img:hover img {
+      transform: scale(1.1);
+      filter: saturate(1) brightness(1);
+    }
+
+    /* BOOKING */
+    #booking {
+      background: var(--deep-charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #booking::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201, 165, 90, 0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .booking-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: 0.6em;
+      display: block;
+      margin-bottom: 32px;
+      opacity: 0.8;
+    }
+
+    .booking-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-cream);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .booking-sub {
+      font-size: 14px;
+      color: var(--muted-text);
+      letter-spacing: 0.06em;
+      margin-bottom: 48px;
+    }
+
+    .booking-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark-surface);
+      border-top: 1px solid var(--border-gold);
+      padding: 50px 60px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted-text);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-text);
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 165, 90, 0.08);
+    }
+
+    .footer-heading {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted-text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--warm-cream);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contact-icon {
+      color: var(--gold);
+      font-size: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      font-size: 13px;
+      color: var(--muted-text);
+      line-height: 1.6;
+    }
+
+    .contact-text strong {
+      color: var(--warm-cream);
+      font-weight: 400;
+      display: block;
+      font-size: 13px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-gold);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted-text);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* HAMBURGER MENU BASIC STYLES */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    /* RESPONSIVE LAYOUT MEDIA QUERIES */
+    @media (max-width: 1024px) {
+      nav {
+        padding: 20px 32px;
+      }
+
+      nav.scrolled {
+        padding: 14px 32px;
+      }
+
+      section {
+        padding: 80px 32px;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      /* Responsive Navigation overlay drawer */
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--dark-surface);
+        border-left: 1px solid var(--border-gold);
+        flex-direction: column;
+        gap: 32px;
+        padding: 120px 40px;
+        transition: right 0.4s ease;
+        z-index: 1000;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      /* Hamburger Transform Effects */
+      .nav-hamburger.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .nav-hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-hamburger.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 24px0px);
+        gap: 16px;
+      }
+
+      .bento-item:first-child {
+        grid-row: auto;
+      }
+
+      .bento-item:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto 48px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      nav.scrolled {
+        padding: 12px 20px;
+      }
+
+      .nav-cta {
+        padding: 8px 16px;
+        font-size: 9px;
+      }
+
+      section {
+        padding: 64px 20px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-pillars {
+        gap: 32px;
+        flex-direction: column;
+      }
+
+      .exp-pillar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-gold);
+        padding: 0 0 24px 0;
+      }
+
+      .exp-pillar:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .bento-item {
+        height: 250px;
+      }
+
+      .gallery-strip {
+        height: 140px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        padding-top: 24px;
+      }
+
+      .booking-ctas {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .booking-ctas a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .about-stats {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .stat-divider {
+        display: none;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--deep-charcoal);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+    }
+
+    ::selection {
+      background: rgba(201, 165, 90, 0.3);
+      color: var(--warm-cream);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-main">Sereneza</span>
+      <span class="nav-logo-sub">Luxury Wellness Lounge</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Treatments</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+919999999999" class="nav-cta">Book Now</a>
+      <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-label">Bengaluru's Premier Destination</span>
+      <h1 class="hero-title">Where Luxury<br>Meets Serenity</h1>
+      <p class="hero-subtitle">An exclusive sanctuary for body, mind & soul</p>
+      <div class="hero-cta-group">
+        <a href="#booking" class="btn-primary">Book Your Experience</a>
+        <a href="#services" class="btn-outline">Explore Treatments</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <span class="about-quote-deco">"</span>
+        <p class="about-quote">"Step into a realm where ancient healing traditions are woven into modern luxury"</p>
+        <span class="gold-rule"></span>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">5★</span>
+            <span class="stat-label">Rated</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Treatment Rooms</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Private Suites</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-right reveal">
+        <span class="section-label">The Sereneza Philosophy</span>
+        <h2 class="section-title">Crafted for<br>Discerning Souls</h2>
+        <span class="gold-rule"></span>
+        <p class="about-body">At Sereneza Spa, wellness is an art form. Our luxury lounge in Bengaluru is thoughtfully
+          designed to engage all your senses — from the warm amber glow of our handcrafted lighting to the therapeutic
+          scent that greets you at the door.</p>
+        <p class="about-body">Each treatment suite is a private sanctuary, outfitted with premium steam cabins,
+          hydrotherapy baths, and hand-selected amenities. Our certified therapists bring decades of expertise across
+          Ayurvedic, Swedish, and deep tissue modalities.</p>
+        <a href="#services" class="btn-outline" style="margin-top: 8px;">Discover Our Rituals</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="services-header reveal">
+      <span class="section-label">Our Treatments</span>
+      <h2 class="section-title">Rituals for<br>Body & Soul</h2>
+      <span class="gold-rule" style="margin: 20px auto;"></span>
+      <p style="font-size: 14px; color: var(--muted-text); line-height: 1.8;">Each treatment is a carefully curated
+        journey designed to restore balance, relieve tension, and leave you renewed.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">✦</div>
+        <span class="service-duration">60 / 90 min</span>
+        <h3 class="service-name">Swedish Relaxation Massage</h3>
+        <p class="service-desc">A full-body journey using long, flowing strokes with warm therapeutic oils to melt away
+          stress and restore deep calm.</p>
+        <div class="service-price">From ₹1,999</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">☽</div>
+        <span class="service-duration">75 min</span>
+        <h3 class="service-name">Ayurvedic Abhyanga</h3>
+        <p class="service-desc">A sacred Indian ritual using dosha-specific hot herbal oils. Synchronised strokes
+          stimulate marma points and awaken inner vitality.</p>
+        <div class="service-price">From ₹2,499</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">◈</div>
+        <span class="service-duration">60 / 90 min</span>
+        <h3 class="service-name">Deep Tissue Therapy</h3>
+        <p class="service-desc">Targeted deep-pressure techniques to release chronic muscle tension, improve posture,
+          and dissolve stubborn knots.</p>
+        <div class="service-price">From ₹2,199</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">◇</div>
+        <span class="service-duration">60 min</span>
+        <h3 class="service-name">Luxury Facial Ritual</h3>
+        <p class="service-desc">A multi-step skin transformation using premium serums, jade tools, and facial massage to
+          reveal your luminous complexion.</p>
+        <div class="service-price">From ₹1,799</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">〜</div>
+        <span class="service-duration">45 min</span>
+        <h3 class="service-name">Jacuzzi & Steam Experience</h3>
+        <p class="service-desc">A full hydrotherapy ritual — soak in our mineral-infused jacuzzi, followed by a
+          purifying aromatic steam session.</p>
+        <div class="service-price">From ₹1,599</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">♡</div>
+        <span class="service-duration">120 min</span>
+        <h3 class="service-name">Couple's Wellness Package</h3>
+        <p class="service-desc">Share serenity in your private suite — synchronised massages, jacuzzi soak, and rose
+          petal setup for an unforgettable experience.</p>
+        <div class="service-price">From ₹4,999</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="facilities-header reveal">
+      <span class="section-label">The Space</span>
+      <h2 class="section-title">Every Detail,<br>Considered</h2>
+      <span class="gold-rule" style="margin: 20px auto;"></span>
+    </div>
+    <div class="bento-grid reveal">
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600"
+          alt="Steam and Shower Suite" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Private Suite</span>
+          <span class="bento-name">Steam & Shower Cabin</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=80&w=600"
+          alt="Treatment Room" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Wellness Room</span>
+          <span class="bento-name">Private Treatment Suite</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=600"
+          alt="Premium Amenities" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Curated</span>
+          <span class="bento-name">Premium Amenities</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&q=80&w=600"
+          alt="Therapy Room" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Signature Room</span>
+          <span class="bento-name">Therapy & Relaxation</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600"
+          alt="Hydrotherapy Lounge" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Hydrotherapy</span>
+          <span class="bento-name">Jacuzzi Wellness Lounge</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+      <div class="bento-item">
+        <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&q=80&w=600"
+          alt="Relaxation Lounge" class="bento-img">
+        <div class="bento-overlay"></div>
+        <div class="bento-label">
+          <span class="bento-cat">Lounge</span>
+          <span class="bento-name">Relaxation Retreat</span>
+          <span class="bento-border"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="exp-bg"></div>
+    <div class="exp-overlay"></div>
+    <div class="exp-content">
+      <span class="exp-ornament reveal">— ✦ —</span>
+      <h2 class="exp-quote reveal">"Step in stressed.<br>Leave transformed."</h2>
+      <div class="exp-pillars reveal">
+        <div class="exp-pillar">
+          <span class="exp-pillar-icon">✦</span>
+          <span class="exp-pillar-name">Private Suites</span>
+          <span class="exp-pillar-sub">100% exclusive</span>
+        </div>
+        <div class="exp-pillar">
+          <span class="exp-pillar-icon">◇</span>
+          <span class="exp-pillar-name">Premium Products</span>
+          <span class="exp-pillar-sub">Luxury grade only</span>
+        </div>
+        <div class="exp-pillar">
+          <span class="exp-pillar-icon">☽</span>
+          <span class="exp-pillar-name">Expert Therapists</span>
+          <span class="exp-pillar-sub">Certified & experienced</span>
+        </div>
+        <div class="exp-pillar">
+          <span class="exp-pillar-icon">◈</span>
+          <span class="exp-pillar-name">Full Amenities</span>
+          <span class="exp-pillar-sub">Complimentary & curated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="testimonials-header reveal">
+      <span class="section-label">Guest Voices</span>
+      <h2 class="section-title">Stories of<br>Serenity</h2>
+      <span class="gold-rule" style="margin: 20px auto;"></span>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <span class="testi-deco-quote">"</span>
+        <p class="testi-text">The Abhyanga massage was truly transcendent. The ambience alone is worth the visit — warm,
+          intimate, and utterly private. I left feeling like a completely different person.</p>
+        <span class="testi-stars">★★★★★</span>
+        <span class="testi-author"><span>Priya M.</span> — Bengaluru</span>
+      </div>
+      <div class="testi-card reveal">
+        <span class="testi-deco-quote">"</span>
+        <p class="testi-text">World-class facilities in the heart of the city. The jacuzzi and steam room are
+          exceptional. The therapists are meticulous and deeply knowledgeable. Truly a 5-star experience.</p>
+        <span class="testi-stars">★★★★★</span>
+        <span class="testi-author"><span>Rahul S.</span> — Bengaluru</span>
+      </div>
+      <div class="testi-card reveal">
+        <span class="testi-deco-quote">"</span>
+        <p class="testi-text">I have visited spas across Southeast Asia and Europe — Sereneza stands tall among the
+          finest. The couple's package was extraordinarily special. We will return every month.</p>
+        <span class="testi-stars">★★★★★</span>
+        <span class="testi-author"><span>Ananya K.</span> — Bengaluru</span>
+      </div>
+    </div>
+
+    <div class="gallery-strip reveal">
+      <div class="gallery-strip-img"><img
+          src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=400"
+          alt="Spa bathroom"></div>
+      <div class="gallery-strip-img"><img
+          src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=80&w=400"
+          alt="Treatment room"></div>
+      <div class="gallery-strip-img"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=400" alt="Amenities"></div>
+      <div class="gallery-strip-img"><img
+          src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=400"
+          alt="Jacuzzi"></div>
+      <div class="gallery-strip-img"><img
+          src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&q=80&w=400"
+          alt="Recliner lounge"></div>
+      <div class="gallery-strip-img"><img
+          src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&q=80&w=400"
+          alt="Therapy room"></div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="booking-inner">
+      <span class="booking-ornament reveal">⸻ ✦ ⸻</span>
+      <h2 class="booking-title reveal">Begin Your<br>Journey</h2>
+      <p class="booking-sub reveal">Reserve your private sanctuary in Bengaluru</p>
+      <div class="booking-ctas reveal">
+        <a href="tel:+919999999999" class="btn-primary">☎ Call to Book</a>
+        <a href="https://wa.me/919999999999" class="btn-outline">WhatsApp Us</a>
+      </div>
+      <p style="font-size:12px; color: var(--muted-text); margin-top: 36px; letter-spacing: 0.08em;" class="reveal">
+        Open daily · 10:00 AM – 10:00 PM · Bengaluru, Karnataka
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand-name">Sereneza</span>
+        <span class="footer-brand-sub">Luxury Wellness Lounge</span>
+        <p class="footer-tagline">"Where ancient wisdom meets<br>modern luxury"</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Instagram">✦</a>
+          <a href="#" class="social-btn" title="WhatsApp">⊕</a>
+          <a href="https://maps.google.com" class="social-btn" title="Google Maps" target="_blank">◎</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Treatments</span>
+        <ul class="footer-links">
+          <li><a href="#services">Swedish Massage</a></li>
+          <li><a href="#services">Ayurvedic Abhyanga</a></li>
+          <li><a href="#services">Deep Tissue Therapy</a></li>
+          <li><a href="#services">Luxury Facial</a></li>
+          <li><a href="#services">Jacuzzi & Steam</a></li>
+          <li><a href="#services">Couple's Package</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="footer-heading">Explore</span>
+        <ul class="footer-links">
+          <li><a href="#about">Our Philosophy</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#testimonials">Guest Reviews</a></li>
+          <li><a href="#booking">Book a Session</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+          <li><a href="#">Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="footer-heading">Visit Us</span>
+        <div class="footer-contact-item">
+          <span class="contact-icon">◎</span>
+          <div class="contact-text">
+            <strong>Location</strong>
+            Bengaluru, Karnataka, India
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-icon">☎</span>
+          <div class="contact-text">
+            <strong>Phone</strong>
+            +91 99999 99999
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-icon">◷</span>
+          <div class="contact-text">
+            <strong>Hours</strong>
+            Daily 10:00 AM – 10:00 PM
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="contact-icon">✉</span>
+          <div class="contact-text">
+            <strong>Email</strong>
+            hello@serenezaspa.in
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Sereneza Spa. All rights reserved. Bengaluru, Karnataka.</span>
+      <span class="footer-badge">Luxury Wellness Lounge ✦</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Hamburger menu toggle function
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close nav panel immediately when a link is clicked on mobile screen
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Custom mouse pointer element tracker
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    if (dot && ring) {
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      document.querySelectorAll('a, button, .service-card, .bento-item, #hamburger').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.6)'; ring.style.borderColor = 'rgba(201,165,90,0.8)'; });
+        el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(201,165,90,0.5)'; });
+      });
+    }
+
+    // Navbar dynamic scroll background update
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Native scroll-driven section viewport intersection animation hook
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth local anchor section jump transition layout alignment handler
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const targetAttr = a.getAttribute('href');
+        if (targetAttr === '#') return;
+        const target = document.querySelector(targetAttr);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
